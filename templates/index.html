@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Generator</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-robot"></i> AI Quiz Generator</h1>
+            <p class="subtitle">Generate custom multiple-choice quizzes on any topic using AI</p>
+        </header>
+
+        <main>
+            <div class="app-container">
+                <div class="left-panel">
+                    <div class="card">
+                        <h2><i class="fas fa-cogs"></i> Quiz Settings</h2>
+                        
+                        <div class="form-group">
+                            <label for="topic"><i class="fas fa-book"></i> Topic</label>
+                            <input type="text" id="topic" placeholder="Enter a topic (e.g., Python programming, World History, Biology)">
+                            <div class="hint">Be specific for better results!</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="numQuestions"><i class="fas fa-list-ol"></i> Number of Questions</label>
+                            <div class="range-container">
+                                <input type="range" id="numQuestions" min="1" max="20" value="5">
+                                <span id="questionCount">5</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="difficulty"><i class="fas fa-chart-line"></i> Difficulty</label>
+                            <select id="difficulty">
+                                <option value="easy">Easy</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        
+                        <button id="generateBtn" class="btn-primary">
+                            <i class="fas fa-magic"></i> Generate Quiz
+                        </button>
+                        
+                        <div class="note">
+                            <i class="fas fa-info-circle"></i> 
+                            <strong>Note:</strong> This uses OpenAI's GPT model to generate questions. 
+                            You'll need an OpenAI API key in the .env file.
+                        </div>
+                    </div>
+                    
+                    <div class="card instructions">
+                        <h3><i class="fas fa-lightbulb"></i> How It Works</h3>
+                        <ol>
+                            <li>Enter a topic you want to learn about</li>
+                            <li>Adjust the number of questions and difficulty</li>
+                            <li>Click "Generate Quiz" to create questions using AI</li>
+                            <li>Take the quiz and check your answers</li>
+                            <li>Review explanations to learn more</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="right-panel">
+                    <div class="card quiz-container">
+                        <div class="quiz-header">
+                            <h2><i class="fas fa-question-circle"></i> Generated Quiz</h2>
+                            <div class="quiz-meta" id="quizMeta">
+                                <span id="quizTopic">No quiz generated yet</span>
+                                <span id="quizStats">0 questions</span>
+                            </div>
+                        </div>
+                        
+                        <div class="loading" id="loading">
+                            <div class="spinner"></div>
+                            <p>AI is generating your quiz questions...</p>
+                        </div>
+                        
+                        <div class="quiz-content" id="quizContent">
+                            <div class="empty-state">
+                                <i class="fas fa-file-alt"></i>
+                                <h3>No Quiz Yet</h3>
+                                <p>Enter a topic and click "Generate Quiz" to create your first AI-powered quiz!</p>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-results" id="quizResults">
+                            <h3><i class="fas fa-chart-bar"></i> Quiz Results</h3>
+                            <div class="score-container">
+                                <div class="score-circle">
+                                    <span id="scorePercent">0%</span>
+                                </div>
+                                <div class="score-details">
+                                    <p><strong>Score:</strong> <span id="scoreText">0/0</span></p>
+                                    <p><strong>Correct:</strong> <span id="correctCount">0</span></p>
+                                    <p><strong>Incorrect:</strong> <span id="incorrectCount">0</span></p>
+                                </div>
+                            </div>
+                            <button id="resetBtn" class="btn-secondary">
+                                <i class="fas fa-redo"></i> Try Another Quiz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>AI Quiz Generator &copy; 2023 | Powered by OpenAI GPT | Built with Flask</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
